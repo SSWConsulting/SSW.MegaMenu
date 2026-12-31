@@ -30,8 +30,10 @@ export const SubMenuGroup: React.FC<SubMenuGroupProps> = ({
 }) => {
   return (
     <>
-      <div className="mx-auto flex max-w-9xl flex-col lg:flex-row">
-        <div className="grid gap-x-4 p-4 lg:grow lg:grid-flow-col">
+      {/* Columns start at xl, where the desktop menu takes over. Below that this
+          renders inside the narrow mobile drawer. */}
+      <div className="mx-auto flex max-w-9xl flex-col xl:flex-row">
+        <div className="grid gap-x-4 p-4 xl:grow xl:grid-flow-col">
           {menuColumns.map((column, i) => (
             <div key={"column" + i} className="flex grow flex-col gap-y-4">
               {column.menuColumnGroups?.map((item, j) => (
@@ -50,7 +52,7 @@ export const SubMenuGroup: React.FC<SubMenuGroupProps> = ({
           ))}
         </div>
 
-        <div className="shrink-0 overflow-x-hidden bg-gray-100 lg:relative lg:w-[350px] lg:before:absolute lg:before:inset-0 lg:before:-z-10 lg:before:w-[1000px] lg:before:bg-gray-50 dark:bg-[#1b1b1b] lg:dark:before:bg-[#151515]">
+        <div className="shrink-0 overflow-x-hidden bg-gray-100 xl:relative xl:w-[350px] xl:before:absolute xl:before:inset-0 xl:before:-z-10 xl:before:w-[1000px] xl:before:bg-gray-50 dark:bg-[#1b1b1b] xl:dark:before:bg-[#151515]">
           <div className="flex flex-col gap-y-2 px-6 pb-8 pt-4">
             {sidebarItems?.map((sideBarItem, i) => (
               <div key={i}>
@@ -226,7 +228,7 @@ const ViewAllLink: React.FC<{ href?: string; name?: string }> = ({
         href={href}
         onClick={close}
         className={cx(
-          "inline-flex h-8 items-center gap-1.5 px-3 text-sm font-medium text-foreground transition-colors hover:bg-black/8 active:translate-y-px active:bg-black/12 dark:hover:bg-white/8 dark:active:bg-white/12",
+          "inline-flex min-h-8 items-center gap-1.5 px-3 py-1 text-sm font-medium text-foreground transition-colors hover:bg-black/8 active:translate-y-px active:bg-black/12 dark:hover:bg-white/8 dark:active:bg-white/12",
           FOCUS_RING,
         )}
       >
